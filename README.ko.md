@@ -1,6 +1,6 @@
 [English](README.md) | **한국어**
 
-# code-films
+# Rusty Films
 
 코드로만 만든 짧은 영상 모음입니다. 모든 화면과 소리를 C++, Rust, Metal로 계산합니다.
 

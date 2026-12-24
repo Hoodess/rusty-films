@@ -1,6 +1,6 @@
 **English** | [한국어](README.ko.md)
 
-# code-films
+# Rusty Films
 
 Short films made entirely with code. C++, Rust and Metal compute every frame and every sound.
 
