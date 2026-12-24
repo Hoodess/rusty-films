@@ -86,3 +86,7 @@ cd films/04-christmas-globe && ./render.sh preview
 ## 사용한 것
 
 물리 계산은 [rapier](https://github.com/dimforge/rapier), 노이즈 제거는 [Open Image Denoise](https://github.com/RenderKit/oidn), 02번은 [fframes](https://github.com/dmtrKovalenko/fframes), 인코딩은 ffmpeg를 썼습니다. DM Sans 글꼴은 [SIL 오픈 폰트 라이선스](films/02-conductor/DMSans-OFL.txt)에 따라 포함했습니다. 04번의 멜로디는 저작권이 끝난 「징글벨」(1857)입니다.
+
+## 라이선스
+
+[MIT](LICENSE) 라이선스입니다. DM Sans 글꼴만 [SIL 오픈 폰트 라이선스](films/02-conductor/DMSans-OFL.txt)를 따릅니다.
