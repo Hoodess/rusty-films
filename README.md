@@ -1,6 +1,6 @@
 **English** | [한국어](README.ko.md)
 
-# code-films
+# Rusty Films
 
 Short films made entirely with code. C++, Rust and Metal compute every frame and every sound.
 
@@ -84,3 +84,7 @@ More styles: papercraft, clay animation, ink painting, miniature worlds, endless
 ## Credits
 
 [rapier](https://github.com/dimforge/rapier) for physics, [Open Image Denoise](https://github.com/RenderKit/oidn) for denoising, [fframes](https://github.com/dmtrKovalenko/fframes) for film 02, and ffmpeg for encoding. DM Sans is included under the [SIL Open Font License](films/02-conductor/DMSans-OFL.txt). The melody in film 04 is "Jingle Bells" (1857), which is in the public domain.
+
+## License
+
+[MIT](LICENSE). DM Sans keeps its own [SIL Open Font License](films/02-conductor/DMSans-OFL.txt).
