@@ -1,0 +1,20 @@
+# 렌더링 결과물과 정리 대상
+renders/
+to-delete/
+out/
+*.mp4
+*.mov
+*.wav
+*.raw
+*_check.png
+
+# 이전 코드(앞으로는 깃 기록으로 관리)
+archive/
+
+# 빌드 캐시
+target/
+
+# 운영체제와 편집기, 개인 설정
+.DS_Store
+.env*
+.claude/settings.local.json
