@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>구슬 놀이</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#b9bcba;font:15px/1.4 system-ui,sans-serif;color:#16191b;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#bar{position:fixed;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+button{font:inherit;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:#fffffff0;color:inherit}
+button.on{background:#c4170d;color:#fff}button:disabled{opacity:.5}
+#msg{position:fixed;top:max(16px,env(safe-area-inset-top));left:16px;right:16px;text-align:center;text-wrap:balance}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}video[hidden]{display:none}video:not([hidden])~#bar{bottom:auto;top:max(12px,env(safe-area-inset-top))}
+</style>
+<canvas id="c"></canvas><div id="msg">화면을 두드리면 구슬이 떨어집니다. 끌면 둘러봅니다.</div><video id="v" hidden controls playsinline loop></video>
+<div id="bar"><button id="kick">튕기기</button><button id="rec">녹화</button></div>
+<script type="module" src="main.js"></script></html>

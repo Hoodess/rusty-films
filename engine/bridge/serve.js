@@ -1,0 +1,17 @@
+// 예제를 열고, 받은 기록을 영상 엔진으로 렌더링하는 작은 서버. bun bridge/serve.js [--lan]
+import { mkdirSync } from 'node:fs'; import { networkInterfaces } from 'node:os'; import { join } from 'node:path';
+const here = import.meta.dir, root = join(here, '..'), out = join(root, 'out/takes'), check = join(root, 'out/take-check'), lan = process.argv.includes('--lan'), port = 5210; mkdirSync(out, { recursive: true }); mkdirSync(check, { recursive: true });
+const files = { '/': 'demo/index.html', '/main.js': 'demo/main.js', '/world.js': 'demo/world.js', '/recorder.js': 'recorder.js' }; let job = { id: '', state: 'idle', done: 0, total: 0 };
+async function render(id) { // 파일 이름은 서버가 정하고, 한 번에 하나만 만든다
+  job = { id, state: 'running', done: 0, total: 0 }; const mine = job;
+  try { const p = Bun.spawn(['cargo', 'run', '--release', '-q', '--example', 'take', '--', `out/takes/${id}.glb`, 'preview', '--steady', '0.15', '--out', `out/takes/${id}.mp4`], { cwd: root, stdout: 'pipe', stderr: 'inherit' }); let text = ''; const dec = new TextDecoder();
+    for await (const c of p.stdout) { text += dec.decode(c, { stream: true }); const m = [...text.matchAll(/진행 (\d+)\/(\d+)/g)].at(-1); if (m) { mine.done = +m[1]; mine.total = +m[2]; } } mine.state = await p.exited === 0 ? 'done' : 'failed'; console.log(text.trim().split('\n').at(-1)); } catch (e) { console.error(e); mine.state = 'failed'; }
+}
+Bun.serve({ port, hostname: lan ? '0.0.0.0' : '127.0.0.1', maxRequestBodySize: 200e6, idleTimeout: 60, async fetch(req) {
+  const u = new URL(req.url), from = req.headers.get('origin'); if (req.method === 'POST') { if (from && new URL(from).host !== req.headers.get('host')) return new Response('다른 사이트에서는 보낼 수 없습니다', { status: 403 });
+    const body = new Uint8Array(await req.arrayBuffer()), glb = body.length > 28 && new DataView(body.buffer).getUint32(0, true) === 0x46546c67;
+    if (u.pathname === '/take') { if (!glb) return new Response('기록 파일이 아닙니다', { status: 400 }); const id = 'take-' + new Date().toISOString().replace(/\D/g, '').slice(0, 17); await Bun.write(join(out, id + '.glb'), body); const rendering = job.state !== 'running'; if (rendering) render(id); return Response.json({ id, rendering }); }
+    const m = u.pathname.match(/^\/check\/((?:mask|real)\d\.raw|marks\.txt|take\.glb)$/); if (m && !lan) { await Bun.write(join(check, m[1]), body); return new Response('ok'); } return new Response('없음', { status: 404 }); }
+  if (u.pathname === '/status') return Response.json(job); const v = u.pathname.match(/^\/out\/(take-\d{17}\.mp4)$/); if (v) { const f = Bun.file(join(out, v[1])); if (!await f.exists()) return new Response('없음', { status: 404 }); const r = req.headers.get('range')?.match(/^bytes=(\d+)-(\d*)$/); if (!r) return new Response(f, { headers: { 'accept-ranges': 'bytes' } }); const a = +r[1], b = Math.min(r[2] ? +r[2] : f.size - 1, f.size - 1); if (a > b) return new Response(null, { status: 416 }); return new Response(f.slice(a, b + 1), { status: 206, headers: { 'content-range': `bytes ${a}-${b}/${f.size}`, 'accept-ranges': 'bytes', 'content-type': 'video/mp4' } }); }
+  const f = files[u.pathname]; return f ? new Response(Bun.file(join(here, f)), { headers: { 'cache-control': 'no-store' } }) : new Response('없음', { status: 404 }); } });
+console.log(`이 컴퓨터: http://localhost:${port}`); if (lan) for (const a of Object.values(networkInterfaces()).flat()) if (a.family === 'IPv4' && !a.internal) console.log(`휴대폰(같은 와이파이): http://${a.address}:${port}`);

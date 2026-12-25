@@ -1,0 +1,20 @@
+[package]
+name = "engine"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+glam = "0.30"
+gltf = { version = "1.4", default-features = false, features = ["utils", "names", "extras", "KHR_lights_punctual", "KHR_materials_transmission", "KHR_materials_ior"] }
+
+[dev-dependencies]
+rayon = "1.12"
+
+[build-dependencies]
+cc = "1"
+
+[workspace]
+
+[profile.release]
+opt-level = 3
