@@ -74,7 +74,7 @@ cd films/04-christmas-globe && ./render.sh preview
 | 경로 | 내용 |
 |---|---|
 | [`films/`](films) | 영상별 코드 |
-| [`engine/`](engine) | **Rust++ Engine for Claude**. 새 영상이 함께 쓸 렌더러와, 웹 실시간 콘텐츠를 영상으로 내보내는 도구 |
+| [`engine/`](engine) | **Rust++ Engine for Claude**. 새 영상이 함께 쓸 렌더러 |
 | [`experiments/`](experiments/style-tests) | 털실, 모래, 먹 실험 |
 | [`tools/`](tools) | 완성된 영상을 점검하는 스크립트 |
 | [`docs/`](docs) | 제작 방식, 스타일 아이디어, [엔진 기록과 비교](docs/engine-report.ko.md) |

@@ -72,7 +72,7 @@ cd films/04-christmas-globe && ./render.sh preview
 | Path | Contents |
 |---|---|
 | [`films/`](films) | Source code, one folder per film |
-| [`engine/`](engine) | **Rust++ Engine for Claude**: a shared renderer for new films, plus a tool that turns real-time web content into film renders |
+| [`engine/`](engine) | **Rust++ Engine for Claude**: a shared renderer for new films |
 | [`experiments/`](experiments/style-tests) | Yarn, sand and ink tests |
 | [`tools/`](tools) | A script that checks finished videos |
 | [`docs/`](docs) | Production notes, style ideas and an [engine report](docs/engine-report.ko.md), in Korean |
