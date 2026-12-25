@@ -1,6 +1,6 @@
 //! 실시간 콘텐츠의 기록을 영상으로 만든다.
 //! cargo run --release --example take -- 기록.glb still 1.0 | preview | final  [--size 1080x1920] [--from 0] [--to 8] [--speed 1] [--fps 60] [--lens 0.02] [--steady 0.2] [--out out/영상.mp4]
-use engine::{take::*, video::*, *};
+use rustpp::{take::*, video::*, *};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a: Vec<String> = std::env::args().skip(1).collect(); let opt = |k: &str| a.iter().position(|x| x == k).and_then(|i| a.get(i + 1)); let num = |k: &str, d: f32| -> Result<f32, String> { opt(k).map_or(Ok(d), |v| v.parse().ok().filter(|v: &f32| v.is_finite() && *v >= 0.).ok_or(format!("{k} 뒤에는 0 이상의 숫자를 적는다"))) };
     let [Some(path), Some(mode)] = [a.first(), a.get(1)] else { return Err("쓰는 법: take 기록.glb still 1.0 | preview | final".into()) }; let q = if mode == "preview" { Quality::PREVIEW } else { Quality::FINAL };

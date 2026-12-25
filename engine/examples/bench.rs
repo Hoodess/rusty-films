@@ -1,6 +1,6 @@
 //! 속도와 화질 측정. 엔진을 고칠 때마다 돌린다. cargo run --release --example bench [-- save]
 //! 정답(1,024표본) 화면과 비교해 PSNR을 재고, save로 저장해 둔 지난 결과와 견준다
-mod scene; use engine::{*, video::*}; use scene::*; use std::collections::HashMap;
+mod scene; use rustpp::{*, video::*}; use scene::*; use std::collections::HashMap;
 fn main() {
     let save = std::env::args().any(|a| a == "save"); let (w, h) = (960, 540); let mut r = Renderer::new(w, h); let s = Scene::new(&mut r, 32); let path = "out/bench.txt";
     let old: HashMap<String, (f64, f64)> = std::fs::read_to_string(path).unwrap_or_default().lines().filter_map(|l| { let p: Vec<&str> = l.split('\t').collect(); Some((p.first()?.to_string(), (p.get(1)?.parse().ok()?, p.get(2)?.parse().ok()?))) }).collect();

@@ -1,5 +1,5 @@
 //! 엔진 기능을 한 번에 쓰는 예제 장면: 삼각형, 털실, 모래알, 유리, 금속, 파일에서 읽은 모형
-use engine::*; use engine::mesh::{Rng, hash}; use std::f32::consts::TAU;
+use rustpp::*; use rustpp::mesh::{Rng, hash}; use std::f32::consts::TAU;
 pub const FPS: u32 = 24;
 pub struct Scene { floor: u32, knit: u32, ball: u32, vase: Vec<u32>, pile: Vec<Grain>, fall: Vec<(f32, f32, f32, f32, u32)> }
 const V: fn(f32, f32, f32) -> Vec3 = Vec3::new;
@@ -16,7 +16,7 @@ impl Scene {
         let prof: Vec<(f32, f32)> = (0..=60).map(|k| { let y = k as f32 / 60.; (0.10 + 0.17 * (y * 2.75 + 0.25).sin().max(0.) - 0.045 * (y * 9. - 7.2).max(0.).min(1.), y * 0.62) }).chain((0..=30).map(|k| { let y = 1. - k as f32 / 30. * 0.8; (0.088 + 0.17 * (y * 2.75 + 0.25).sin().max(0.) - 0.045 * (y * 9. - 7.2).max(0.).min(1.), y * 0.62) })).collect();
         std::fs::create_dir_all("out").unwrap(); model::save("out/vase.glb", &[Part { name: "vase".into(), mesh: Mesh::lathe(&prof, 128, 0., 0.), color: [0.1, 0.3, 0.3], metal: 0., rough: 0.2 }]).unwrap(); let vase = model::load("out/vase.glb").unwrap().iter().map(|p| r.mesh(&p.mesh)).collect();
         // 모래 더미와 그 위로 쏟아지는 알갱이
-        let mut g = Rng(3); let mut pile = vec![]; let (h, rad) = (0.26f32, 0.44f32); while pile.len() < 330_000 { let (x, z, y) = (g.r(-rad, rad), g.r(-rad, rad), g.f() * h); let l = (x * x + z * z).sqrt(); let top = h * (1. - l / rad) - 0.016 * hash((l * 40.) as u32); if y > top || y < top - 0.03 { continue; } let s = g.r(0.0020, 0.0032); let u = y / h + 0.10 * (engine::mesh::noise(V(x * 9., y * 9., z * 9.)) - 0.5); pile.push(Grain { p: [x + 0.86, y + s, z + 0.02], r: s, v: [0.; 3], col: sand((u * 1.05).clamp(0., 1.), g.f()) }); }
+        let mut g = Rng(3); let mut pile = vec![]; let (h, rad) = (0.26f32, 0.44f32); while pile.len() < 330_000 { let (x, z, y) = (g.r(-rad, rad), g.r(-rad, rad), g.f() * h); let l = (x * x + z * z).sqrt(); let top = h * (1. - l / rad) - 0.016 * hash((l * 40.) as u32); if y > top || y < top - 0.03 { continue; } let s = g.r(0.0020, 0.0032); let u = y / h + 0.10 * (rustpp::mesh::noise(V(x * 9., y * 9., z * 9.)) - 0.5); pile.push(Grain { p: [x + 0.86, y + s, z + 0.02], r: s, v: [0.; 3], col: sand((u * 1.05).clamp(0., 1.), g.f()) }); }
         let fall = (0..9000).map(|_| (g.f(), g.r(-0.016, 0.016), g.r(-0.016, 0.016), g.r(0.002, 0.0032), sand(g.r(0.6, 0.99), g.f()))).collect(); r.commit(include_str!("scene.metal"), 16, 340_000, subs); Scene { floor, knit, ball, vase, pile, fall } }
     pub fn shot(&self, frame: u32, subs: u32) -> Shot {
         let t0 = frame as f32 / FPS as f32; let open = 0.5 / FPS as f32; let at = |k: u32| t0 + open * (k as f32 + 0.5) / subs as f32; let id = Quat::IDENTITY;

@@ -1,4 +1,4 @@
-//! 영상용 공용 렌더러. 영상은 장면과 `sky`, `material` 셰이더만 쓰고 나머지는 엔진이 맡는다.
+//! Rust++ Engine for Claude. 영상은 장면과 `sky`, `material` 셰이더만 쓰고 나머지는 엔진이 맡는다.
 pub mod curves; pub mod mesh; pub mod model; pub mod take; pub mod video;
 pub use curves::Curves; pub use glam::{Quat, Vec3}; pub use mesh::Mesh; pub use model::Part;
 use std::{ffi::{CString, c_char, c_void}, ops::Range, sync::mpsc};

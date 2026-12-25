@@ -1,6 +1,6 @@
 //! 실시간 화면과 영상 엔진의 화면에서 구슬이 같은 자리에 있는지 확인한다.
 //! 먼저 서버를 켜고 http://localhost:5210/?auto=8 을 연다. 그다음: cargo run --release --example take_check
-use engine::{take::*, video::*, *};
+use rustpp::{take::*, video::*, *};
 const MASK: &str = "static float3 sky(NZ nz, float3 d, constant FrameU& f, bool primary) { return 0; }\nstatic Surf material(NZ nz, Hit h, constant FrameU& f) { Surf s = surf(h, 0, 1); s.spec = 0; if (h.mat != M_bowl && h.mat != M_floor) s.emi = 4; return s; }";
 fn main() {
     let (w, h, dir) = (540, 960, "out/take-check"); let take = Take::load(format!("{dir}/take.glb")).expect("기록을 읽지 못했다"); let marks: Vec<f32> = std::fs::read_to_string(format!("{dir}/marks.txt")).unwrap().lines().map(|l| l.parse().unwrap()).collect(); let aspect = w as f32 / h as f32;

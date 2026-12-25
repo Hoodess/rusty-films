@@ -1,5 +1,5 @@
 //! 가장 작은 예제: 바닥과 공 하나. 새 영상은 여기서 시작한다
-use engine::{*, video::save_png};
+use rustpp::{*, video::save_png};
 const SHADER: &str = r#"
 static float3 sky(NZ nz, float3 d, constant FrameU& f, bool primary) { return mix(float3(.9,.7,.55), float3(.25,.4,.7), smoothstep(0.f, .6f, d.y)); }
 static Surf material(NZ nz, Hit h, constant FrameU& f) { if (h.mat == 0) return surf(h, float3(.45,.42,.38) * (.7 + .5 * fbm(nz, h.p * 6, 4)), .6); return surf(h, float3(.75,.12,.05), .2); }

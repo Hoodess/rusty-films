@@ -1,6 +1,8 @@
-# 영상용 공용 엔진
+# Rust++ Engine for Claude
 
-영상마다 렌더러를 복사하지 않고 함께 쓰는 Metal 패스 트레이서입니다. 영상은 장면과 셰이더 함수 두 개(`sky`, `material`)만 쓰고, 카메라, 빛, 움직임 흐림, 심도, 노이즈 제거, 필름 색감은 엔진이 맡습니다. 애플 실리콘 맥 전용입니다.
+Claude와 대화하며 코드로 영상을 만들기 위한 Metal 패스 트레이서입니다. 영상마다 렌더러를 복사하지 않고 함께 씁니다. 영상은 장면과 셰이더 함수 두 개(`sky`, `material`)만 쓰고, 카메라, 빛, 움직임 흐림, 심도, 노이즈 제거, 필름 색감은 엔진이 맡습니다. 애플 실리콘 맥 전용입니다.
+
+이름은 Rust와 C++를 함께 쓴다는 뜻이고, 코드에서는 `rustpp`라고 씁니다. 개인 프로젝트이며 Anthropic이나 Rust 재단의 공식 제품이 아닙니다.
 
 ## 그릴 수 있는 것
 
@@ -20,7 +22,7 @@ cargo run --release --example hello
 cargo run --release --example showcase -- still 1.0
 ```
 
-새 영상은 `examples/hello.rs`에서 시작하고, `Cargo.toml`에 `engine = { path = "../../engine" }`를 넣습니다.
+새 영상은 `examples/hello.rs`에서 시작하고, `Cargo.toml`에 `rustpp = { path = "../../engine" }`를 넣습니다.
 
 ## 실시간 콘텐츠를 영상으로 내보내기
 
